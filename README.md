@@ -4,7 +4,8 @@
 
 Train a ~30M-parameter language model from random weights with Hugging Face tools, then fine-tune it
 twice: closed-book Q&A (answers from memory) and open-book Q&A (answers from a fact card).
-The full guide, with explanations and expected output for every step, is the "Tiny LLM — Preamble" doc.
+The full guide, with explanations and expected output for every step, is the "Tiny LLM — Preamble" doc
+([`docs/preamble/`](docs/preamble/)).
 
 ## Country-only variant (this branch)
 
@@ -68,6 +69,9 @@ hf auth login
 ```
 
 ### 1. download
+
+`data/countries.json`, `data/tokenizer.json` and `data/eval_suite/` are checked in, so the country-only
+model needs no download. The `curl` below fetches the latest upstream `countries.json` and overwrites the pinned copy.
 
 ```bash
 mkdir -p data
