@@ -1,0 +1,9 @@
+{
+  "vocab_size": 8192,
+  "eot_id": 0,
+  "dtype": "uint16",
+  "train_tokens": 561383767,
+  "train_docs": 3569008,
+  "val_tokens": 5673109,
+  "val_docs": 36377
+}

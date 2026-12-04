@@ -1,5 +1,7 @@
 # Tiny LLM — Preamble (tools path)
 
+*This branch adds the from-scratch version: see [`README-scratch.md`](README-scratch.md) and [`scratch/`](scratch/). The guide is in [`docs/from_scratch/`](docs/from_scratch/).*
+
 *Download pre-trained model from [here](https://huggingface.co/xseedo).*
 
 Train a ~30M-parameter language model from random weights with Hugging Face tools, then fine-tune it

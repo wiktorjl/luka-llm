@@ -4,6 +4,7 @@ Usage:
   python src/demo.py --hf-user NAME                 # all demo prompts x all three models
   python src/demo.py --local out                    # same, with models trained locally
   python src/demo.py --hf-user NAME --progression   # "Once upon a time" from random weights to the final model
+  python src/demo.py --hf-user NAME --prefix tinyllm-scratch   # the from-scratch models
 """
 
 import argparse
@@ -80,10 +81,11 @@ def main():
     g.add_argument("--hf-user", help="load NAME/tinyllm-base, -closed, -open from the Hub")
     g.add_argument("--local", help="folder holding base/, closed/, open/ (out)")
     ap.add_argument("--progression", action="store_true", help="chapter 1 learning curve from checkpoints")
+    ap.add_argument("--prefix", default="tinyllm", help="Hub repo prefix: tinyllm (preamble) or tinyllm-scratch")
     args = ap.parse_args()
 
     if args.hf_user:
-        paths = {n: f"{args.hf_user}/tinyllm-{n}" for n in ("base", "closed", "open")}
+        paths = {n: f"{args.hf_user}/{args.prefix}-{n}" for n in ("base", "closed", "open")}
     else:
         paths = {n: os.path.join(args.local, n) for n in ("base", "closed", "open")
                  if os.path.isdir(os.path.join(args.local, n))}

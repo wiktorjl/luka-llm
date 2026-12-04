@@ -3,6 +3,7 @@
 Usage:
   python src/app.py --hf-user NAME     # models from the Hub (run `hf auth login` first)
   python src/app.py --local out        # models trained locally
+  python src/app.py --hf-user NAME --prefix tinyllm-scratch   # the from-scratch models
 Then open the printed local URL. Add --share for a temporary public link.
 On a Hugging Face Space: set variable TINYLLM_USER=NAME and secret HF_TOKEN; no arguments needed.
 """
@@ -30,13 +31,15 @@ def main():
     g.add_argument("--hf-user", default=os.environ.get("TINYLLM_USER"),
                    help="Hub username; on a Space, set the TINYLLM_USER variable instead")
     g.add_argument("--local")
+    ap.add_argument("--prefix", default=os.environ.get("TINYLLM_PREFIX", "tinyllm"),
+                    help="Hub repo prefix: tinyllm (preamble) or tinyllm-scratch")
     ap.add_argument("--share", action="store_true")
     args = ap.parse_args()
     if not (args.hf_user or args.local):
         ap.error("pass --hf-user NAME or --local out (or set TINYLLM_USER)")
 
     names = ("base", "closed", "open")
-    paths = {n: os.path.join(args.local, n) if args.local else f"{args.hf_user}/tinyllm-{n}" for n in names}
+    paths = {n: os.path.join(args.local, n) if args.local else f"{args.hf_user}/{args.prefix}-{n}" for n in names}
     models = {n: pipeline("text-generation", model=p) for n, p in paths.items()}
 
     def compare(prompt):
